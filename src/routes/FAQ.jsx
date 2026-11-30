@@ -14,6 +14,14 @@ const faqData = {
             q: "How do I update the application?",
             a: "Windows and AppImage builds can update through the app. Snap and Fedora COPR installations are updated by their package managers. For other Linux packages, check the Download page for the latest release.",
         },
+        {
+            q: "Can I run Freedom Loader without opening the desktop app?",
+            a: "Yes. In the installed application's resources/headless folder, run start-headless.cmd on Windows or ./start-headless on Linux. Keep the terminal open, then check http://127.0.0.1:8787/health or use the API at http://127.0.0.1:8787. Open the /api page for interactive API documentation. The desktop app uses port 8788 by default, so both modes can run at the same time.",
+            link: {
+                href: "https://docs.freedomloader.acnolo.fr/api",
+                label: "Read the headless and API guide",
+            },
+        },
     ],
     "Downloads & settings": [
         {
@@ -204,6 +212,12 @@ export default function FAQ() {
                     line-height: 1.75;
                 }
 
+                .faq-answer-content a {
+                    color: var(--accent-primary);
+                    text-decoration: underline;
+                    text-underline-offset: 3px;
+                }
+
                 @media (max-width: 600px) {
                     .faq-page {
                         padding: 48px 16px;
@@ -274,7 +288,15 @@ export default function FAQ() {
                                                 aria-hidden={!isExpanded}
                                             >
                                                 <div className="faq-answer-inner">
-                                                    <p className="faq-answer-content">{item.a}</p>
+                                                    <p className="faq-answer-content">
+                                                        {item.a}
+                                                        {item.link && (
+                                                            <>
+                                                                {" "}
+                                                                <a href={item.link.href}>{item.link.label}</a>
+                                                            </>
+                                                        )}
+                                                    </p>
                                                 </div>
                                             </div>
                                         </div>
