@@ -14,11 +14,11 @@ const highlights = [
         title: "Save files where you want",
         description: "Set your download location and keep your media organized.",
     },
-    {
-        icon: "fa-microchip",
-        title: "Inspect the technical details",
-        description: "Enable Nerd Info Display to see available codecs, bitrates, resolution, frame rate, and other video metadata.",
-    },
+    // {
+    //     icon: "fa-microchip",
+    //     title: "Inspect the technical details",
+    //     description: "Enable Nerd Info Display to see available codecs, bitrates, resolution, frame rate, and other video metadata.",
+    // },
     {
         icon: "fa-palette",
         title: "Make the app your own",
