@@ -3,28 +3,37 @@ import { HashRouter  } from "react-router-dom";
 import Loader from "./components/Loader";
 import App from "./App";
 
+const KNOWN_PREFIXES = ["/dashboard", "/projets", "/profil"];
+
+function normalizePath(rawPath, base = "/") {
+    const withoutBase = rawPath.startsWith(base)
+        ? rawPath.slice(base.length)
+        : rawPath;
+    return "/" + withoutBase.replace(/^\/+/, "");
+}
+
+function isKnownRoute(path) {
+    return KNOWN_PREFIXES.some(
+        (prefix) => path === prefix || path.startsWith(`${prefix}/`)
+    );
+}
+
 function redirectToHash() {
-    const { pathname, hash } = window.location;
+    const { pathname, search, hash } = window.location;
 
     if (hash) {
-        // Hash exists, clear any stored redirect
-        sessionStorage.removeItem('redirect');
+        sessionStorage.removeItem("redirect");
         return;
     }
 
-    const base = '/';
-    
-    // Check if there's a stored redirect from 404
-    const storedRedirect = sessionStorage.getItem('redirect');
-    const path = storedRedirect || pathname.replace(base, '');
-    
-    if (storedRedirect) {
-        sessionStorage.removeItem('redirect');
-        sessionStorage.removeItem('redirected');
-    }
+    const storedRedirect = sessionStorage.getItem("redirect");
+    sessionStorage.removeItem("redirect");
+    sessionStorage.removeItem("redirected");
 
-    if (path && path !== '/') {
-        window.location.replace(`${base}/#${path}`);
+    const candidate = normalizePath(storedRedirect || pathname, "/");
+
+    if (candidate !== "/" && isKnownRoute(candidate)) {
+        window.location.replace(`/#${candidate}${search}`);
     }
 }
 
