@@ -56,7 +56,9 @@ export default function Home() {
 
                 .home-hero {
                     padding: clamp(56px, 8vw, 100px) 0 84px;
-                    background: var(--bg-primary);
+                    background:
+                        radial-gradient(ellipse at 82% 48%, color-mix(in srgb, var(--accent-primary) 12%, transparent), transparent 38%),
+                        var(--bg-primary);
                 }
 
                 .home-hero-grid {
@@ -274,6 +276,193 @@ export default function Home() {
                     flex: 0 0 auto;
                 }
 
+                .home-hero-copy h1 {
+                    max-width: 620px;
+                    font-size: clamp(3rem, 6vw, 5.15rem);
+                    letter-spacing: -0.055em;
+                    line-height: 1.04;
+                }
+
+                .home-hero-copy h1 span {
+                    display: block;
+                }
+
+                .home-lead {
+                    max-width: 510px;
+                    font-size: 1.08rem;
+                }
+
+                .home-platforms {
+                    gap: 21px;
+                    margin-top: 28px;
+                    font-size: 0.82rem;
+                }
+
+                .home-preview {
+                    position: relative;
+                    padding: 8px;
+                    border-radius: 14px;
+                    background: color-mix(in srgb, var(--bg-secondary) 90%, transparent);
+                    box-shadow: 0 28px 80px color-mix(in srgb, var(--text-primary) 16%, transparent), var(--shadow);
+                }
+
+                .home-preview img {
+                    border-radius: 8px;
+                }
+
+                .home-preview-note {
+                    position: absolute;
+                    right: -22px;
+                    bottom: 32px;
+                    display: flex;
+                    align-items: center;
+                    gap: 11px;
+                    padding: 13px 16px;
+                    border: 1px solid var(--border-color);
+                    border-radius: 10px;
+                    background: var(--bg-secondary);
+                    box-shadow: var(--shadow);
+                    color: var(--text-secondary);
+                    font-size: 0.78rem;
+                }
+
+                .home-preview-note i {
+                    color: var(--accent-primary);
+                    font-size: 1.1rem;
+                }
+
+                .home-preview-note strong {
+                    display: block;
+                    color: var(--text-primary);
+                    font-size: 0.85rem;
+                }
+
+                .home-section-heading h2,
+                .home-about h2 {
+                    letter-spacing: -0.035em;
+                }
+
+                .home-highlight {
+                    min-height: 190px;
+                    padding: 26px;
+                    border-radius: 12px;
+                    transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+                }
+
+                .home-highlight:hover {
+                    transform: translateY(-4px);
+                    border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border-color));
+                    background: var(--card-hover-bg);
+                }
+
+                .home-highlight-icon {
+                    display: inline-flex;
+                    width: 42px;
+                    height: 42px;
+                    align-items: center;
+                    justify-content: center;
+                    border: 1px solid color-mix(in srgb, var(--accent-primary) 25%, transparent);
+                    border-radius: 10px;
+                    background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+                }
+
+                .home-steps {
+                    padding: 76px 0 84px;
+                    border-top: 1px solid var(--border-color);
+                }
+
+                .home-steps-heading {
+                    display: flex;
+                    align-items: flex-end;
+                    justify-content: space-between;
+                    gap: 28px;
+                    margin-bottom: 34px;
+                }
+
+                .home-steps-heading h2 {
+                    max-width: 520px;
+                    margin: 0;
+                    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+                    letter-spacing: -0.035em;
+                    line-height: 1.2;
+                }
+
+                .home-steps-heading p {
+                    max-width: 390px;
+                    margin: 0;
+                    color: var(--text-secondary);
+                    font-size: 0.94rem;
+                    line-height: 1.75;
+                }
+
+                .home-step-grid {
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: 14px;
+                }
+
+                .home-step {
+                    position: relative;
+                    min-height: 180px;
+                    padding: 24px;
+                    border: 1px solid var(--border-color);
+                    border-radius: 12px;
+                    background: var(--card-bg);
+                }
+
+                .home-step-number {
+                    color: var(--accent-primary);
+                    font-size: 0.8rem;
+                    font-weight: 700;
+                    letter-spacing: 0.08em;
+                }
+
+                .home-step h3 {
+                    margin: 30px 0 8px;
+                    font-size: 1.08rem;
+                }
+
+                .home-step p {
+                    margin: 0;
+                    color: var(--text-secondary);
+                    font-size: 0.9rem;
+                    line-height: 1.7;
+                }
+
+                .home-about {
+                    position: relative;
+                    margin-bottom: 30px;
+                    padding: 46px;
+                    border: 1px solid var(--border-color);
+                    border-radius: 14px;
+                    background:
+                        radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--accent-primary) 10%, transparent), transparent 45%),
+                        var(--bg-secondary);
+                }
+
+                @media (max-width: 780px) {
+                    .home-preview-note {
+                        right: -8px;
+                    }
+
+                    .home-step-grid {
+                        grid-template-columns: 1fr;
+                    }
+
+                    .home-step {
+                        min-height: 0;
+                    }
+
+                    .home-step h3 {
+                        margin-top: 18px;
+                    }
+
+                    .home-steps-heading {
+                        align-items: flex-start;
+                        flex-direction: column;
+                    }
+                }
+
                 @media (max-width: 780px) {
                     .home-hero-grid {
                         grid-template-columns: 1fr;
@@ -320,6 +509,12 @@ export default function Home() {
                         font-size: clamp(2.35rem, 11vw, 3.4rem);
                     }
 
+                    .home-preview-note {
+                        right: 5px;
+                        bottom: 18px;
+                        padding: 10px 12px;
+                    }
+
                     .home-lead {
                         font-size: 1rem;
                     }
@@ -341,7 +536,12 @@ export default function Home() {
                     }
 
                     .home-about {
-                        padding: 52px 0 60px;
+                        margin-bottom: 18px;
+                        padding: 28px 22px;
+                    }
+
+                    .home-steps {
+                        padding: 54px 0;
                     }
                 }
 
@@ -384,6 +584,10 @@ export default function Home() {
                                 src="./assets/pictures/FreedomLoaderPreview.png"
                                 alt="Freedom Loader showing a media download and its details"
                             />
+                            <div className="home-preview-note">
+                                <i className="fas fa-sliders" aria-hidden="true"></i>
+                                <span><strong>Your choice, every step</strong>Format, quality and location</span>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -411,9 +615,35 @@ export default function Home() {
                     </div>
                 </section>
 
+                <section className="home-steps">
+                    <div className="home-container">
+                        <div className="home-steps-heading" data-aos="fade-up">
+                            <h2>From link to library in a few clicks.</h2>
+                            <p>No account to create and no complicated setup. Just choose what you need and keep moving.</p>
+                        </div>
+                        <div className="home-step-grid">
+                            <article className="home-step" data-aos="fade-up">
+                                <span className="home-step-number">01 / ADD A LINK</span>
+                                <h3>Paste what you want to save</h3>
+                                <p>Start with a media link and let the app find the available options.</p>
+                            </article>
+                            <article className="home-step" data-aos="fade-up" data-aos-delay="100">
+                                <span className="home-step-number">02 / MAKE IT YOURS</span>
+                                <h3>Pick format and quality</h3>
+                                <p>Choose the version that suits you, then set where the file should go.</p>
+                            </article>
+                            <article className="home-step" data-aos="fade-up" data-aos-delay="200">
+                                <span className="home-step-number">03 / YOU'RE IN CONTROL</span>
+                                <h3>Download to your device</h3>
+                                <p>Keep your files locally and organize them however you like.</p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
                 <section className="home-container home-about" data-aos="fade-up">
                     <div className="home-about-copy">
-                        <h2>Made to be useful — and open source.</h2>
+                        <h2>Made to be useful — and Open Source.</h2>
                         <p>
                             Freedom Loader is built as an independent project. Find out why it started,
                             what it is made with, or take a look at the source code.
